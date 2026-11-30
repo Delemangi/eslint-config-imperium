@@ -355,15 +355,13 @@ describe('Rules', () => {
     const results = await eslint.lintFiles(['src/test/cases/stylistic.ts']);
     const messages = filterMessages(results, '@stylistic/');
 
-    expect(messages).toHaveLength(7);
+    expect(messages).toHaveLength(5);
 
     expect(messages[0]?.ruleId).toBe('@stylistic/comma-dangle');
     expect(messages[1]?.ruleId).toBe('@stylistic/comma-dangle');
-    expect(messages[2]?.ruleId).toBe('@stylistic/array-bracket-newline');
-    expect(messages[3]?.ruleId).toBe('@stylistic/array-element-newline');
-    expect(messages[4]?.ruleId).toBe('@stylistic/exp-list-style');
-    expect(messages[5]?.ruleId).toBe('@stylistic/exp-list-style');
-    expect(messages[6]?.ruleId).toBe('@stylistic/semi');
+    expect(messages[2]?.ruleId).toBe('@stylistic/list-style');
+    expect(messages[3]?.ruleId).toBe('@stylistic/list-style');
+    expect(messages[4]?.ruleId).toBe('@stylistic/semi');
   });
 
   it('should verify TypeScript configuration rules', async () => {

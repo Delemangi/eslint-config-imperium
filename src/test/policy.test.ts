@@ -56,7 +56,7 @@ const lintPolicy = new ESLint({
 });
 
 const lintForRule = async (
-  ruleId: (typeof policyRuleIds)[number],
+  ruleId: typeof policyRuleIds[number],
   source: string,
   name: string
 ) => {
@@ -73,7 +73,7 @@ const lintForRule = async (
 };
 
 const lintForVue3Rule = async (
-  ruleId: (typeof policyRuleIds)[number],
+  ruleId: typeof policyRuleIds[number],
   source: string,
   name: string
 ) => {

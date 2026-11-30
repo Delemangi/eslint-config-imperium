@@ -55,9 +55,18 @@ const deprecatedReactRules = new Set(['react/jsx-space-before-closing']);
 
 // Filter out deprecated stylistic rules that no longer exist
 const deprecatedStylisticRules = new Set([
+  '@stylistic/array-bracket-newline', // Replaced by list-style
+  '@stylistic/array-bracket-spacing', // Replaced by list-style
+  '@stylistic/array-element-newline', // Replaced by list-style
+  '@stylistic/exp-list-style', // Renamed to list-style
   '@stylistic/func-call-spacing', // Use function-call-spacing instead
+  '@stylistic/function-call-argument-newline', // Replaced by list-style
+  '@stylistic/function-paren-newline', // Replaced by list-style
   '@stylistic/jsx-indent', // Use jsx-indent-props instead
-  '@stylistic/jsx-props-no-multi-spaces' // This rule doesn't exist in stylistic plugin
+  '@stylistic/jsx-props-no-multi-spaces', // This rule doesn't exist in stylistic plugin
+  '@stylistic/object-curly-newline', // Replaced by list-style
+  '@stylistic/object-curly-spacing', // Replaced by list-style
+  '@stylistic/object-property-newline' // Replaced by list-style
 ]);
 
 // Filter out stylistic rules with js/ts/JSX prefixes since we use unprefixed versions
@@ -83,13 +92,13 @@ const isDeprecatedRule = (key: string): boolean => {
 const prettierConfigEntries = Object.entries(prettierConfig.rules);
 const filteredPrettierConfigRules = Object.fromEntries(prettierConfigEntries.filter(([key]) => !isDeprecatedRule(key)));
 
-// Explicitly disable experimental stylistic rules that aren't covered by eslint-config-prettier
-const experimentalStylisticRules = {
-  '@stylistic/exp-list-style': 'off'
+// Explicitly disable stylistic rules that eslint-config-prettier doesn't cover yet
+const uncoveredStylisticRules = {
+  '@stylistic/list-style': 'off'
 } satisfies Linter.Config['rules'];
 
 export default {
   ...filteredPrettierConfigRules,
   ...prettierRules,
-  ...experimentalStylisticRules
+  ...uncoveredStylisticRules
 } satisfies Linter.Config['rules'];
