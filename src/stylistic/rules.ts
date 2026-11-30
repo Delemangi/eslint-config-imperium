@@ -1,22 +1,6 @@
 import type { Linter } from 'eslint';
 
 const stylisticRules = {
-  '@stylistic/array-bracket-newline': [
-    'error',
-    {
-      minItems: 3,
-      multiline: true
-    }
-  ],
-  '@stylistic/array-bracket-spacing': ['error', 'never'],
-  '@stylistic/array-element-newline': [
-    'error',
-    {
-      consistent: true,
-      minItems: 3,
-      multiline: true
-    }
-  ],
   '@stylistic/arrow-parens': ['error', 'always'],
   '@stylistic/arrow-spacing': [
     'error',
@@ -54,15 +38,7 @@ const stylisticRules = {
   '@stylistic/dot-location': ['error', 'property'],
   '@stylistic/eol-last': ['error'],
   '@stylistic/exp-jsx-props-style': ['error'],
-  '@stylistic/exp-list-style': ['error'],
-  '@stylistic/function-call-argument-newline': ['error', 'consistent'],
   '@stylistic/function-call-spacing': ['error', 'never'],
-  '@stylistic/function-paren-newline': [
-    'error',
-    {
-      minItems: 3
-    }
-  ],
   '@stylistic/generator-star-spacing': [
     'error',
     {
@@ -111,6 +87,8 @@ const stylisticRules = {
   ],
   '@stylistic/jsx-quotes': ['error', 'prefer-single'],
   '@stylistic/jsx-self-closing-comp': ['error'],
+  '@stylistic/jsx-shorthand-boolean': ['error'],
+  '@stylistic/jsx-shorthand-fragment': ['error'],
   '@stylistic/jsx-tag-spacing': [
     'error',
     {
@@ -155,6 +133,32 @@ const stylisticRules = {
     'always',
     {
       exceptAfterSingleLine: true
+    }
+  ],
+  '@stylistic/list-style': [
+    'error',
+    {
+      overrides: {
+        '()': {
+          singleLine: {
+            maxItems: 2
+          }
+        },
+        '<>': 'off',
+        '[]': {
+          empty: 'never',
+          singleLine: {
+            maxItems: 2
+          }
+        },
+        IfStatement: 'off',
+        '{}': {
+          singleLine: {
+            maxItems: 2,
+            spacing: 'always'
+          }
+        }
+      }
     }
   ],
   '@stylistic/max-len': [
@@ -221,21 +225,6 @@ const stylisticRules = {
   '@stylistic/no-trailing-spaces': ['error'],
   '@stylistic/no-whitespace-before-property': ['error'],
   '@stylistic/nonblock-statement-body-position': ['error', 'beside'],
-  '@stylistic/object-curly-newline': [
-    'error',
-    {
-      consistent: true,
-      minProperties: 3,
-      multiline: true
-    }
-  ],
-  '@stylistic/object-curly-spacing': ['error', 'always'],
-  '@stylistic/object-property-newline': [
-    'error',
-    {
-      allowAllPropertiesOnSameLine: false
-    }
-  ],
   '@stylistic/one-var-declaration-per-line': ['error', 'always'],
   '@stylistic/operator-linebreak': [
     'error',
