@@ -36,11 +36,20 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Typecheck
+        run: npm run check
+
       - name: Run Linter
         run: npm run lint
 
       - name: Run Tests
         run: npm test
+
+      - name: Test Packed Consumer
+        run: npm run test:consumer -- --typescript-mode=typescript6
+
+      - name: Test Packed Consumer with TypeScript 7 Compilation
+        run: npm run test:consumer -- --typescript-mode=side-by-side
 
       - name: Release
         env:
