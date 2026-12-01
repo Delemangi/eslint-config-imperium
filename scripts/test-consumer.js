@@ -102,6 +102,7 @@ const terminateProcessTree = (child) => {
         'System32',
         'taskkill.exe'
       );
+      // eslint-disable-next-line n/require-child-process-timeout -- The cleanup timer kills the taskkill helper after three seconds.
       const killer = spawn(
         taskkill,
         [
