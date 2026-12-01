@@ -93,8 +93,20 @@ const jsdocTsOverrides: Linter.Config = {
   }
 };
 
+// sonarjs/no-empty-test-file reports every file it runs on, so it must be scoped to test files.
+const testFileOverrides: Linter.Config = {
+  files: [
+    '**/*.{test,spec,e2e}.{js,ts,jsx,tsx,mjs,cjs,mts,cts}',
+    '**/__tests__/**/*.{js,ts,jsx,tsx,mjs,cjs,mts,cts}'
+  ],
+  rules: {
+    'sonarjs/no-empty-test-file': ['error']
+  }
+};
+
 export default [
   base,
   jsdocJsOverrides,
-  jsdocTsOverrides
+  jsdocTsOverrides,
+  testFileOverrides
 ] satisfies Linter.Config[];
