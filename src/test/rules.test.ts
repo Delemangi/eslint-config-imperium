@@ -23,7 +23,9 @@ import {
   testingLibrary,
   typescript,
   vitest,
-  vue
+  vue,
+  vueA11y,
+  zod
 } from '../index.js';
 
 const eslint = new ESLint();
@@ -516,6 +518,20 @@ describe('Rules', () => {
     expect(messages[1]?.ruleId).toBe('@next/next/no-sync-scripts');
   });
 
+  it('should verify Zod configuration rules', async () => {
+    const zodEslint = new ESLint({
+      overrideConfig: [zod]
+    });
+    const results = await zodEslint.lintFiles(['src/test/cases/zod.ts']);
+    const messages = filterMessages(results, 'zod/');
+
+    expect(messages).toHaveLength(3);
+
+    expect(messages[0]?.ruleId).toBe('zod/no-number-schema-with-int');
+    expect(messages[1]?.ruleId).toBe('zod/no-native-enum');
+    expect(messages[2]?.ruleId).toBe('zod/prefer-nullish');
+  });
+
   it('should verify TanStack Query configuration rules', async () => {
     const tanstackQueryEslint = new ESLint({
       overrideConfig: [tanstackQuery]
@@ -595,6 +611,21 @@ describe('Rules', () => {
     expect(ruleIds).toContain('vue/no-define-model-default');
     expect(ruleIds).toContain('vue/no-props-shadow');
     expect(ruleIds).toContain('vue/no-undef-properties');
+  });
+
+  it('should verify Vue accessibility configuration rules', async () => {
+    // Without the `vue` preset, to check that the preset parses TypeScript on its own.
+    const vueA11yEslint = new ESLint({
+      overrideConfig: [vueA11y]
+    });
+    const results = await vueA11yEslint.lintFiles(['src/test/cases/vue-a11y.vue']);
+    const messages = filterMessages(results, 'vuejs-accessibility/');
+
+    expect(results[0]?.fatalErrorCount).toBe(0);
+
+    // The nested label is accepted, so only the image without alt text is reported.
+    expect(messages).toHaveLength(1);
+    expect(messages[0]?.ruleId).toBe('vuejs-accessibility/alt-text');
   });
 
   it('should verify Svelte configuration rules', async () => {

@@ -60,6 +60,7 @@ This package is modular and includes several configurations intended to be enabl
 - [`typescript`](./src/typescript/index.ts) - TypeScript configuration
 - [`vitest`](./src/vitest/index.ts) - Vitest configuration
 - [`vue`](./src/vue/index.ts) - Vue configuration
+- [`zod`](./src/zod/index.ts) - Zod v4 configuration
 
 When combining Vitest and Playwright, explicitly exclude Playwright paths from the Vitest preset with `ignores: ['**/e2e/**', '**/playwright/**', '**/*.e2e.*']`; preset order does not prevent overlapping `*.spec.*` scopes.
 
@@ -90,6 +91,7 @@ export default [...base, typescript, perfectionist, prettier];
 ### Accessibility
 
 - [`jsxA11y`](./src/jsx-a11y/index.ts) - JSX accessibility rules
+- [`vueA11y`](./src/vue-a11y/index.ts) - Vue template accessibility rules
 
 ## Recommended Composition
 
@@ -254,6 +256,8 @@ This is a list of the currently used ESLint plugins:
 - [`eslint-plugin-unicorn`](https://github.com/sindresorhus/eslint-plugin-unicorn)
 - [`eslint-plugin-unused-imports`](https://github.com/sweepline/eslint-plugin-unused-imports)
 - [`eslint-plugin-vue`](https://github.com/vuejs/eslint-plugin-vue)
+- [`eslint-plugin-vuejs-accessibility`](https://github.com/vue-a11y/eslint-plugin-vuejs-accessibility)
+- [`eslint-plugin-zod`](https://github.com/marcalexiei/eslint-zod)
 
 ## Testing
 
