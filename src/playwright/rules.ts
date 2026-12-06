@@ -32,7 +32,7 @@ const playwrightRules = {
   'playwright/no-restricted-matchers': ['off'],
   'playwright/no-restricted-roles': ['off'],
   'playwright/no-skipped-test': [
-    'warn',
+    'error',
     {
       allowConditional: true,
       disallowFixme: true
@@ -87,4 +87,16 @@ const playwrightRules = {
   'playwright/valid-title': ['error']
 } satisfies Linter.Config['rules'];
 
-export default playwrightRules;
+/*
+ * Test suites group many cases in one `describe` callback and nest
+ * `describe`/`it`/`waitFor` callbacks by design.
+ */
+const eslintDisabledRules = {
+  'max-lines-per-function': ['off'],
+  'max-nested-callbacks': ['off']
+} satisfies Linter.Config['rules'];
+
+export default {
+  ...playwrightRules,
+  ...eslintDisabledRules
+} satisfies Linter.Config['rules'];

@@ -14,7 +14,7 @@ const vitestRules = {
   'vitest/no-conditional-expect': ['error'],
   'vitest/no-conditional-in-test': ['off'],
   'vitest/no-conditional-tests': ['error'],
-  'vitest/no-disabled-tests': ['warn'],
+  'vitest/no-disabled-tests': ['error'],
   'vitest/no-duplicate-hooks': ['error'],
   'vitest/no-focused-tests': ['error'],
   'vitest/no-hooks': ['off'],
@@ -76,7 +76,8 @@ const vitestRules = {
   'vitest/require-test-timeout': ['off'],
   'vitest/require-to-throw-message': ['error'],
   'vitest/require-top-level-describe': ['off'],
-  'vitest/unbound-method': ['error'],
+  // Needs type information, which JavaScript test files lack; @typescript-eslint/unbound-method covers TypeScript.
+  'vitest/unbound-method': ['off'],
   'vitest/valid-describe-callback': ['error'],
   'vitest/valid-expect': ['error'],
   'vitest/valid-expect-in-promise': ['error'],
@@ -84,4 +85,16 @@ const vitestRules = {
   'vitest/warn-todo': ['warn']
 } satisfies Linter.Config['rules'];
 
-export default vitestRules;
+/*
+ * Test suites group many cases in one `describe` callback and nest
+ * `describe`/`it`/`waitFor` callbacks by design.
+ */
+const eslintDisabledRules = {
+  'max-lines-per-function': ['off'],
+  'max-nested-callbacks': ['off']
+} satisfies Linter.Config['rules'];
+
+export default {
+  ...vitestRules,
+  ...eslintDisabledRules
+} satisfies Linter.Config['rules'];

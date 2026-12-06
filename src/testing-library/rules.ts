@@ -27,7 +27,7 @@ const testingLibraryRules = {
   'testing-library/prefer-query-by-disappearance': ['error'],
   'testing-library/prefer-query-matchers': ['off'],
   'testing-library/prefer-screen-queries': ['error'],
-  'testing-library/prefer-user-event': ['off'],
+  'testing-library/prefer-user-event': ['error'],
   'testing-library/prefer-user-event-setup': ['off'],
   'testing-library/render-result-naming-convention': ['error']
 } satisfies Linter.Config['rules'];

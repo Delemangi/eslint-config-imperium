@@ -76,7 +76,7 @@ const jsdocJsOverrides: Linter.Config = {
     'jsdoc/ts-ban-ts-comment': [
       'error',
       {
-        minimumDescriptionLength: 3,
+        minimumDescriptionLength: 10,
         'ts-check': false,
         'ts-expect-error': 'allow-with-description',
         'ts-ignore': false,

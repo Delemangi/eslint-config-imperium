@@ -1,5 +1,10 @@
 import { describe, it } from 'node:test';
-import { beforeAll, expect, vi } from 'vitest';
+import {
+  beforeAll,
+  expect,
+  test,
+  vi
+} from 'vitest';
 
 describe('Test', () => {
   beforeAll(() => {
@@ -9,3 +14,5 @@ describe('Test', () => {
     expect(1 > 2).toBeFalsy();
   });
 });
+
+test.skip('should be skipped', () => {});
