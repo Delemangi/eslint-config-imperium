@@ -88,7 +88,9 @@ const exports = [
   'testingLibrary',
   'typescript',
   'vitest',
-  'vue'
+  'vue',
+  'vueA11y',
+  'zod'
 ];
 for (const name of exports) {
   assert.ok(Reflect.has(entry, name), `Missing package-root export: ${name}`);

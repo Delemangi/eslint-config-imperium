@@ -32,4 +32,6 @@ export { default as tanstackRouter } from './tanstack-router/index.js';
 export { default as testingLibrary } from './testing-library/index.js';
 export { default as typescript } from './typescript/index.js';
 export { default as vitest } from './vitest/index.js';
+export { default as vueA11y } from './vue-a11y/index.js';
 export { default as vue } from './vue/index.js';
+export { default as zod } from './zod/index.js';

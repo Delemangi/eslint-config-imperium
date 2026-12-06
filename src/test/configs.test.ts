@@ -133,4 +133,16 @@ describe('Configurations', () => {
 
     expect(errors).toBe(0);
   });
+
+  it('should lint Vue accessibility configuration code without errors', async () => {
+    const errors = await getErrorsCount(['src/vue-a11y/*.ts']);
+
+    expect(errors).toBe(0);
+  });
+
+  it('should lint Zod configuration code without errors', async () => {
+    const errors = await getErrorsCount(['src/zod/*.ts']);
+
+    expect(errors).toBe(0);
+  });
 });

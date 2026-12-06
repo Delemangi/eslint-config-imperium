@@ -30,6 +30,8 @@ import testingLibraryPlugin from 'eslint-plugin-testing-library';
 import unicornPlugin from 'eslint-plugin-unicorn';
 import unusedImportsPlugin from 'eslint-plugin-unused-imports';
 import vuePlugin from 'eslint-plugin-vue';
+import vueA11yPlugin from 'eslint-plugin-vuejs-accessibility';
+import zodPlugin from 'eslint-plugin-zod';
 import { builtinRules } from 'eslint/use-at-your-own-risk';
 import typescriptPlugin from 'typescript-eslint';
 import {
@@ -56,7 +58,9 @@ import tanstackRouterRules from '../tanstack-router/rules.js';
 import testingLibraryRules from '../testing-library/rules.js';
 import typescriptRules from '../typescript/rules.js';
 import vitestRules from '../vitest/rules.js';
+import vueA11yRules from '../vue-a11y/rules.js';
 import vueRules from '../vue/rules.js';
+import zodRules from '../zod/rules.js';
 
 type PluginRules = Record<string, Pick<Rule.RuleModule, 'meta'>>;
 
@@ -79,7 +83,9 @@ const allConfiguredRules: Record<string, unknown> = {
   ...testingLibraryRules,
   ...typescriptRules,
   ...vitestRules,
-  ...vueRules
+  ...vueA11yRules,
+  ...vueRules,
+  ...zodRules
 };
 
 type PluginTestCase = {
@@ -262,6 +268,17 @@ const plugins: PluginTestCase[] = [
     name: 'vue',
     prefix: 'vue',
     rules: getPluginRules(vuePlugin.rules, 'vue')
+  },
+  {
+    name: 'vuejs-accessibility',
+    prefix: 'vuejs-accessibility',
+    rules: getPluginRules(vueA11yPlugin.rules, 'vuejs-accessibility')
+  },
+  {
+    name: 'zod',
+    prefix: 'zod',
+    // The plugin's type declarations omit its rules.
+    rules: getPluginRules(Reflect.get(zodPlugin, 'rules'), 'zod')
   },
   {
     name: 'svelte',
