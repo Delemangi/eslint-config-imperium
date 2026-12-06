@@ -115,27 +115,27 @@ const reactHooksRules = {
   'react-hooks/exhaustive-effect-dependencies': ['off'],
   'react-hooks/fbt': ['off'],
   'react-hooks/gating': ['off'],
-  'react-hooks/globals': ['off'],
+  'react-hooks/globals': ['error'],
   'react-hooks/hooks': ['off'],
-  'react-hooks/immutability': ['off'],
+  'react-hooks/immutability': ['error'],
   'react-hooks/incompatible-library': ['off'],
   'react-hooks/invariant': ['off'],
   'react-hooks/memo-dependencies': ['off'],
   'react-hooks/memoized-effect-dependencies': ['off'],
   'react-hooks/no-deriving-state-in-effects': ['off'],
   'react-hooks/preserve-manual-memoization': ['off'],
-  'react-hooks/purity': ['off'],
-  'react-hooks/refs': ['off'],
+  'react-hooks/purity': ['error'],
+  'react-hooks/refs': ['error'],
   'react-hooks/rule-suppression': ['off'],
   'react-hooks/rules-of-hooks': ['error'],
-  'react-hooks/set-state-in-effect': ['off'],
-  'react-hooks/set-state-in-render': ['off'],
-  'react-hooks/static-components': ['off'],
+  'react-hooks/set-state-in-effect': ['error'],
+  'react-hooks/set-state-in-render': ['error'],
+  'react-hooks/static-components': ['off'], // Handled by @eslint-react/no-nested-component-definitions
   'react-hooks/syntax': ['off'],
   'react-hooks/todo': ['off'],
   'react-hooks/unsupported-syntax': ['off'],
-  'react-hooks/use-memo': ['off'],
-  'react-hooks/void-use-memo': ['off']
+  'react-hooks/use-memo': ['error'],
+  'react-hooks/void-use-memo': ['error']
 } satisfies Linter.Config['rules'];
 
 const reactRefreshRules = {

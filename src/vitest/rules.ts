@@ -14,7 +14,7 @@ const vitestRules = {
   'vitest/no-conditional-expect': ['error'],
   'vitest/no-conditional-in-test': ['off'],
   'vitest/no-conditional-tests': ['error'],
-  'vitest/no-disabled-tests': ['warn'],
+  'vitest/no-disabled-tests': ['error'],
   'vitest/no-duplicate-hooks': ['error'],
   'vitest/no-focused-tests': ['error'],
   'vitest/no-hooks': ['off'],

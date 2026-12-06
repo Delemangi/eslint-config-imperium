@@ -12,6 +12,7 @@ const typescriptEslintRules = {
   '@typescript-eslint/ban-ts-comment': [
     'error',
     {
+      minimumDescriptionLength: 10,
       'ts-check': false,
       'ts-expect-error': 'allow-with-description',
       'ts-ignore': false,
@@ -80,7 +81,7 @@ const typescriptEslintRules = {
       ignoreVoidOperator: false
     }
   ],
-  '@typescript-eslint/no-deprecated': ['warn'],
+  '@typescript-eslint/no-deprecated': ['error'],
   '@typescript-eslint/no-dupe-class-members': ['off'],
   '@typescript-eslint/no-duplicate-enum-values': ['error'],
   '@typescript-eslint/no-duplicate-type-constituents': ['error'],

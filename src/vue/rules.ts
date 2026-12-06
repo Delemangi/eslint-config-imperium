@@ -195,7 +195,7 @@ const vueRules = {
   'vue/no-this-in-before-route-enter': ['error'],
   'vue/no-undef-components': ['off'],
   'vue/no-undef-directives': ['error'],
-  'vue/no-undef-properties': ['off'],
+  'vue/no-undef-properties': ['error'],
   'vue/no-unsupported-features': ['off'],
   'vue/no-unused-components': ['error'],
   'vue/no-unused-emit-declarations': ['error'],

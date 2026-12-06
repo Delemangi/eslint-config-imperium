@@ -310,6 +310,21 @@ describe('Rules', () => {
     expect(messages[1]?.ruleId).toBe('@eslint-react/no-nested-component-definitions');
   });
 
+  it('should verify React hooks configuration rules', async () => {
+    const results = await eslint.lintFiles(['src/test/cases/react-hooks.tsx']);
+    const messages = filterMessages(results, 'react-hooks/');
+
+    expect(messages.map((message) => message.ruleId)).toStrictEqual([
+      'react-hooks/purity',
+      'react-hooks/refs',
+      'react-hooks/globals',
+      'react-hooks/set-state-in-render',
+      'react-hooks/set-state-in-effect',
+      'react-hooks/void-use-memo',
+      'react-hooks/globals'
+    ]);
+  });
+
   it('should verify security configuration rules', async () => {
     const results = await eslint.lintFiles(['src/test/cases/security.ts']);
     const messages = filterMessages(results, 'security/');
@@ -475,20 +490,22 @@ describe('Rules', () => {
     const results = await testingLibraryEslint.lintFiles(['src/test/cases/testing-library.tsx']);
     const messages = filterMessages(results, 'testing-library/');
 
-    expect(messages).toHaveLength(12);
+    expect(messages).toHaveLength(14);
 
     expect(messages[0]?.ruleId).toBe('testing-library/no-render-in-lifecycle');
     expect(messages[1]?.ruleId).toBe('testing-library/no-await-sync-events');
-    expect(messages[2]?.ruleId).toBe('testing-library/prefer-screen-queries');
-    expect(messages[3]?.ruleId).toBe('testing-library/no-global-regexp-flag-in-query');
-    expect(messages[4]?.ruleId).toBe('testing-library/no-await-sync-queries');
-    expect(messages[5]?.ruleId).toBe('testing-library/await-async-utils');
-    expect(messages[6]?.ruleId).toBe('testing-library/no-wait-for-side-effects');
-    expect(messages[7]?.ruleId).toBe('testing-library/no-unnecessary-act');
-    expect(messages[8]?.ruleId).toBe('testing-library/await-async-utils');
-    expect(messages[9]?.ruleId).toBe('testing-library/no-node-access');
-    expect(messages[10]?.ruleId).toBe('testing-library/no-wait-for-snapshot');
+    expect(messages[2]?.ruleId).toBe('testing-library/prefer-user-event');
+    expect(messages[3]?.ruleId).toBe('testing-library/prefer-screen-queries');
+    expect(messages[4]?.ruleId).toBe('testing-library/no-global-regexp-flag-in-query');
+    expect(messages[5]?.ruleId).toBe('testing-library/no-await-sync-queries');
+    expect(messages[6]?.ruleId).toBe('testing-library/await-async-utils');
+    expect(messages[7]?.ruleId).toBe('testing-library/no-wait-for-side-effects');
+    expect(messages[8]?.ruleId).toBe('testing-library/prefer-user-event');
+    expect(messages[9]?.ruleId).toBe('testing-library/no-unnecessary-act');
+    expect(messages[10]?.ruleId).toBe('testing-library/await-async-utils');
     expect(messages[11]?.ruleId).toBe('testing-library/no-node-access');
+    expect(messages[12]?.ruleId).toBe('testing-library/no-wait-for-snapshot');
+    expect(messages[13]?.ruleId).toBe('testing-library/no-node-access');
   });
 
   it('should verify Vue configuration rules', async () => {

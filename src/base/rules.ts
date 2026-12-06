@@ -115,7 +115,7 @@ const eslintSuggestionsRules = {
   camelcase: ['error'],
   'capitalized-comments': ['off'],
   'class-methods-use-this': ['error'],
-  complexity: ['error', 30],
+  complexity: ['error', 20],
   'consistent-return': ['error'],
   'consistent-this': ['error', 'self'],
   curly: ['error'],
