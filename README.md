@@ -149,6 +149,24 @@ import {
 export default [...auto, browser, react, vitest, testingLibrary];
 ```
 
+### Vue App
+
+```ts
+import { auto, browser, vue, vueA11y } from "eslint-config-imperium";
+
+export default [...auto, browser, vue, vueA11y];
+```
+
+### Zod
+
+`zod` targets Zod v4 schemas in JavaScript and TypeScript files and can be added to any setup:
+
+```ts
+import { auto, node, zod } from "eslint-config-imperium";
+
+export default [...auto, node, zod];
+```
+
 ### Svelte App
 
 `svelte` is exported as an array of configs (it sets up the Svelte parser and processor), so spread it like `auto`:
