@@ -451,8 +451,13 @@ describe('Rules', () => {
     const messages = filterMessages(results, '@tanstack/router/');
 
     expect(results[0]?.fatalErrorCount).toBe(0);
-    expect(messages).toHaveLength(1);
+    expect(messages).toHaveLength(2);
     expect(messages[0]).toMatchObject({
+      line: 4,
+      ruleId: '@tanstack/router/create-route-property-order',
+      severity: 2
+    });
+    expect(messages[1]).toMatchObject({
       ruleId: '@tanstack/router/route-param-names',
       severity: 2
     });
