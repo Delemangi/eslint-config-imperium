@@ -614,8 +614,9 @@ describe('Rules', () => {
   });
 
   it('should verify Vue accessibility configuration rules', async () => {
+    // Without the `vue` preset, to check that the preset parses TypeScript on its own.
     const vueA11yEslint = new ESLint({
-      overrideConfig: [vue, vueA11y]
+      overrideConfig: [vueA11y]
     });
     const results = await vueA11yEslint.lintFiles(['src/test/cases/vue-a11y.vue']);
     const messages = filterMessages(results, 'vuejs-accessibility/');
