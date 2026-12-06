@@ -14,6 +14,7 @@ import {
   next,
   playwright,
   prettier,
+  react,
   solid,
   svelte,
   tailwind,
@@ -318,11 +319,21 @@ describe('Rules', () => {
     const results = await eslint.lintFiles(['src/test/cases/react.tsx']);
     const messages = filterMessages(results, '@eslint-react/');
 
-    expect(messages).toHaveLength(3);
+    expect(messages).toHaveLength(2);
 
     expect(messages[0]?.ruleId).toBe('@eslint-react/jsx-no-children-prop');
     expect(messages[1]?.ruleId).toBe('@eslint-react/no-nested-component-definitions');
-    expect(messages[2]?.ruleId).toBe('@eslint-react/no-unused-props');
+
+    const jsxEslint = new ESLint({
+      overrideConfig: [...base, react],
+      overrideConfigFile: true
+    });
+    const [jsxResult] = await jsxEslint.lintText(
+      'export const Greeting = ({ name }) => <p>{name}</p>;\n',
+      { filePath: 'greeting.jsx' }
+    );
+
+    expect(jsxResult?.fatalErrorCount).toBe(0);
   });
 
   it('should verify React hooks configuration rules', async () => {

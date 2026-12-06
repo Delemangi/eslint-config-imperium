@@ -76,7 +76,8 @@ const vitestRules = {
   'vitest/require-test-timeout': ['off'],
   'vitest/require-to-throw-message': ['error'],
   'vitest/require-top-level-describe': ['off'],
-  'vitest/unbound-method': ['error'],
+  // Needs type information, which JavaScript test files lack; @typescript-eslint/unbound-method covers TypeScript.
+  'vitest/unbound-method': ['off'],
   'vitest/valid-describe-callback': ['error'],
   'vitest/valid-expect': ['error'],
   'vitest/valid-expect-in-promise': ['error'],

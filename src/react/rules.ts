@@ -42,7 +42,8 @@ const eslintReactRules = {
   '@eslint-react/no-unstable-context-value': ['error'],
   '@eslint-react/no-unstable-default-props': ['error'],
   '@eslint-react/no-unused-class-component-members': ['error'],
-  '@eslint-react/no-unused-props': ['error'],
+  // Needs type information, which JSX files lack.
+  '@eslint-react/no-unused-props': ['off'],
   '@eslint-react/no-unused-state': ['error'],
   '@eslint-react/no-use-context': ['off'],
   '@eslint-react/purity': ['off'],

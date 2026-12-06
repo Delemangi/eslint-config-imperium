@@ -6,7 +6,6 @@ import {
 } from 'vitest';
 
 import base from '../base/index.js';
-import typescript from '../typescript/index.js';
 import vitest from '../vitest/index.js';
 
 const source = `import { test } from 'vitest';
@@ -27,28 +26,14 @@ test('unbound', () => {
 `;
 
 describe('Vitest preset', () => {
-  it('should run unbound-method only where type information exists', async () => {
-    const jsEslint = new ESLint({
-      overrideConfig: [vitest],
+  it('should lint JavaScript test files without type information', async () => {
+    const eslint = new ESLint({
+      overrideConfig: [...base, vitest],
       overrideConfigFile: true
     });
-    const [jsResult] = await jsEslint.lintText(source, { filePath: 'unbound.test.js' });
+    const [result] = await eslint.lintText(source, { filePath: 'unbound.test.js' });
 
-    expect(jsResult?.fatalErrorCount).toBe(0);
-    expect(jsResult?.messages.filter(({ ruleId }) => ruleId === 'vitest/unbound-method')).toHaveLength(0);
-
-    const tsEslint = new ESLint({
-      overrideConfig: [
-        ...base,
-        typescript,
-        vitest
-      ],
-      overrideConfigFile: true
-    });
-    const [tsResult] = await tsEslint.lintText(source, { filePath: 'src/test/vitest.test.ts' });
-
-    expect(tsResult?.fatalErrorCount).toBe(0);
-    expect(tsResult?.messages.filter(({ ruleId }) => ruleId === 'vitest/unbound-method')).toHaveLength(1);
+    expect(result?.fatalErrorCount).toBe(0);
   });
 
   it('should not limit the size of test suites', async () => {
