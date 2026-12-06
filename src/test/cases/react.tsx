@@ -7,3 +7,5 @@ export const Nested = () => {
 
   return <Inner />;
 };
+
+export const Greeting = ({ name }: { name: string; unused: number }) => <p>{name}</p>;

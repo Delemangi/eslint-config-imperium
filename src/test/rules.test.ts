@@ -37,7 +37,6 @@ const filterCoreMessages = function(results: ESLint.LintResult[]) {
   );
 };
 
-// eslint-disable-next-line max-lines-per-function -- test suite with 20+ plugin verifications
 describe('Rules', () => {
   it('should verify e18e configuration rules', async () => {
     const results = await eslint.lintFiles(['src/test/cases/e18e.ts']);
@@ -53,11 +52,12 @@ describe('Rules', () => {
     const results = await eslint.lintFiles(['src/test/cases/base.ts']);
     const messages = filterCoreMessages(results);
 
-    expect(messages).toHaveLength(3);
+    expect(messages).toHaveLength(4);
 
     expect(messages[0]?.ruleId).toBe('no-var');
     expect(messages[1]?.ruleId).toBe('no-console');
     expect(messages[2]?.ruleId).toBe('eqeqeq');
+    expect(messages[3]?.ruleId).toBe('complexity');
   });
 
   it('should verify eslint-comments configuration rules', async () => {
@@ -206,11 +206,11 @@ describe('Rules', () => {
       },
       {
         ruleId: 'playwright/no-skipped-test',
-        severity: 1
+        severity: 2
       },
       {
         ruleId: 'playwright/no-skipped-test',
-        severity: 1
+        severity: 2
       }
     ]);
     expect(results[0]?.messages.filter(({ ruleId }) => ruleId === 'no-empty-pattern')).toMatchObject([
@@ -223,6 +223,20 @@ describe('Rules', () => {
       await playwrightEslint.calculateConfigForFile('src/app.spec.ts');
 
     expect(ordinaryConfig).not.toHaveProperty('rules.playwright/no-focused-test');
+
+    const e2eConfig: unknown =
+      await playwrightEslint.calculateConfigForFile('src/test/cases/playwright.e2e.ts');
+
+    expect(e2eConfig).toHaveProperty([
+      'rules',
+      'max-lines-per-function',
+      0
+    ], 0);
+    expect(e2eConfig).toHaveProperty([
+      'rules',
+      'max-nested-callbacks',
+      0
+    ], 0);
 
     const customEslint = new ESLint({
       overrideConfig: [
@@ -304,10 +318,11 @@ describe('Rules', () => {
     const results = await eslint.lintFiles(['src/test/cases/react.tsx']);
     const messages = filterMessages(results, '@eslint-react/');
 
-    expect(messages).toHaveLength(2);
+    expect(messages).toHaveLength(3);
 
     expect(messages[0]?.ruleId).toBe('@eslint-react/jsx-no-children-prop');
     expect(messages[1]?.ruleId).toBe('@eslint-react/no-nested-component-definitions');
+    expect(messages[2]?.ruleId).toBe('@eslint-react/no-unused-props');
   });
 
   it('should verify React hooks configuration rules', async () => {
@@ -383,11 +398,48 @@ describe('Rules', () => {
     const results = await eslint.lintFiles(['src/test/cases/typescript.ts']);
     const messages = filterMessages(results, '@typescript-eslint/');
 
-    expect(messages).toHaveLength(3);
+    expect(messages.map(({ ruleId, severity }) => ({
+      ruleId,
+      severity
+    }))).toStrictEqual([
+      {
+        ruleId: '@typescript-eslint/no-unused-expressions',
+        severity: 2
+      },
+      {
+        ruleId: '@typescript-eslint/dot-notation',
+        severity: 2
+      },
+      {
+        ruleId: '@typescript-eslint/no-deprecated',
+        severity: 2
+      },
+      {
+        ruleId: '@typescript-eslint/restrict-template-expressions',
+        severity: 2
+      },
+      {
+        ruleId: '@typescript-eslint/restrict-plus-operands',
+        severity: 2
+      },
+      {
+        ruleId: '@typescript-eslint/only-throw-error',
+        severity: 2
+      }
+    ]);
 
-    expect(messages[0]?.ruleId).toBe('@typescript-eslint/no-unused-expressions');
-    expect(messages[1]?.ruleId).toBe('@typescript-eslint/dot-notation');
-    expect(messages[2]?.ruleId).toBe('@typescript-eslint/only-throw-error');
+    const config: unknown = await eslint.calculateConfigForFile('src/test/cases/typescript.ts');
+
+    expect(config).toHaveProperty([
+      'rules',
+      '@typescript-eslint/consistent-return',
+      0
+    ], 2);
+    expect(config).toHaveProperty([
+      'rules',
+      'consistent-return',
+      0
+    ], 0);
   });
 
   it.each(['mts', 'cts'])('should apply typed and base rules to .%s modules', async (extension) => {
@@ -421,7 +473,7 @@ describe('Rules', () => {
     const results = await eslint.lintFiles(['src/test/cases/vitest.ts']);
     const messages = filterMessages(results, 'vitest/');
 
-    expect(messages).toHaveLength(10);
+    expect(messages).toHaveLength(12);
 
     expect(messages[0]?.ruleId).toBe('vitest/no-import-node-test');
     expect(messages[1]?.ruleId).toBe('vitest/prefer-importing-vitest-globals');
@@ -433,6 +485,11 @@ describe('Rules', () => {
     expect(messages[7]?.ruleId).toBe('vitest/prefer-importing-vitest-globals');
     expect(messages[8]?.ruleId).toBe('vitest/no-standalone-expect');
     expect(messages[9]?.ruleId).toBe('vitest/prefer-strict-boolean-matchers');
+    expect(messages[10]?.ruleId).toBe('vitest/prefer-todo');
+    expect(messages[11]).toMatchObject({
+      ruleId: 'vitest/no-disabled-tests',
+      severity: 2
+    });
   });
 
   it('should verify Next.js configuration rules', async () => {
@@ -526,6 +583,7 @@ describe('Rules', () => {
     expect(ruleIds).toContain('vue/no-content-outside-block');
     expect(ruleIds).toContain('vue/no-define-model-default');
     expect(ruleIds).toContain('vue/no-props-shadow');
+    expect(ruleIds).toContain('vue/no-undef-properties');
   });
 
   it('should verify Svelte configuration rules', async () => {

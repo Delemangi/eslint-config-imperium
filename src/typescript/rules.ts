@@ -27,7 +27,7 @@ const typescriptEslintRules = {
   '@typescript-eslint/class-methods-use-this': ['off'],
   '@typescript-eslint/consistent-generic-constructors': ['error'],
   '@typescript-eslint/consistent-indexed-object-style': ['error', 'record'],
-  '@typescript-eslint/consistent-return': ['off'],
+  '@typescript-eslint/consistent-return': ['error'],
   '@typescript-eslint/consistent-type-assertions': [
     'error',
     {
@@ -100,6 +100,7 @@ const typescriptEslintRules = {
         'expect',
         'test'
       ],
+      checkThenables: true,
       ignoreIIFE: true,
       ignoreVoid: true
     }
@@ -242,8 +243,26 @@ const typescriptEslintRules = {
   '@typescript-eslint/related-getter-setter-pairs': ['error'],
   '@typescript-eslint/require-array-sort-compare': ['error'],
   '@typescript-eslint/require-await': ['error'],
-  '@typescript-eslint/restrict-plus-operands': ['error'],
-  '@typescript-eslint/restrict-template-expressions': ['error'],
+  '@typescript-eslint/restrict-plus-operands': [
+    'error',
+    {
+      allowAny: false,
+      allowBoolean: false,
+      allowNullish: false,
+      allowNumberAndString: true,
+      allowRegExp: false
+    }
+  ],
+  '@typescript-eslint/restrict-template-expressions': [
+    'error',
+    {
+      allowAny: false,
+      allowBoolean: true,
+      allowNullish: false,
+      allowNumber: true,
+      allowRegExp: false
+    }
+  ],
   '@typescript-eslint/return-await': ['error', 'in-try-catch'],
   '@typescript-eslint/strict-boolean-expressions': [
     'error',
@@ -276,6 +295,7 @@ const typescriptEslintRules = {
 } satisfies Linter.Config['rules'];
 
 const eslintDisabledRules = {
+  'consistent-return': ['off'],
   'default-case': ['off'],
   'default-param-last': ['off'],
   'dot-notation': ['off'],

@@ -63,7 +63,11 @@ describe('jsdoc/ts-ban-ts-comment', () => {
         expectedMessages: 1
       },
       {
-        comment: '// @ts-expect-error reason',
+        comment: '// @ts-expect-error too short',
+        expectedMessages: 1
+      },
+      {
+        comment: '// @ts-expect-error -- upstream types are wrong',
         expectedMessages: 0
       },
       {
@@ -99,15 +103,35 @@ describe('jsdoc/ts-ban-ts-comment', () => {
   });
 
   it('leaves TypeScript comments to the TypeScript counterpart', async () => {
-    for (const extension of tsExtensions) {
-      const messages = await lintComments(
-        [...base, typescript],
-        extension,
-        '// @ts-expect-error'
-      );
+    const cases = [
+      {
+        comment: '// @ts-expect-error',
+        expectedMessages: 1
+      },
+      {
+        comment: '// @ts-expect-error too short',
+        expectedMessages: 1
+      },
+      {
+        comment: '// @ts-expect-error -- upstream types are wrong',
+        expectedMessages: 0
+      }
+    ];
 
-      expect(messages).toHaveLength(1);
-      expect(messages[0]?.ruleId).toBe('@typescript-eslint/ban-ts-comment');
+    for (const extension of tsExtensions) {
+      for (const testCase of cases) {
+        const messages = await lintComments(
+          [...base, typescript],
+          extension,
+          testCase.comment
+        );
+
+        expect(messages).toHaveLength(testCase.expectedMessages);
+
+        for (const message of messages) {
+          expect(message.ruleId).toBe('@typescript-eslint/ban-ts-comment');
+        }
+      }
     }
   });
 });

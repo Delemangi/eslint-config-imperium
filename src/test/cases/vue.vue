@@ -1,5 +1,6 @@
 <template>
   <button>Click</button>
+  <p>{{ missing }}</p>
 </template>
 
 <script setup lang="ts">

@@ -84,4 +84,16 @@ const vitestRules = {
   'vitest/warn-todo': ['warn']
 } satisfies Linter.Config['rules'];
 
-export default vitestRules;
+/*
+ * Test suites group many cases in one `describe` callback and nest
+ * `describe`/`it`/`waitFor` callbacks by design.
+ */
+const eslintDisabledRules = {
+  'max-lines-per-function': ['off'],
+  'max-nested-callbacks': ['off']
+} satisfies Linter.Config['rules'];
+
+export default {
+  ...vitestRules,
+  ...eslintDisabledRules
+} satisfies Linter.Config['rules'];

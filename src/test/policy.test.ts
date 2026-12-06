@@ -102,7 +102,6 @@ const lintForVue3Rule = async (
   }
 };
 
-// eslint-disable-next-line max-lines-per-function -- keep reviewed policy rule checks focused in one suite
 describe('reviewed SonarJS policy', () => {
   it('configures all reviewed rules with the intended severity', () => {
     const errorRules = policyRuleIds.slice(0, 11);
