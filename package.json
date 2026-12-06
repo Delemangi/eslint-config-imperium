@@ -86,11 +86,6 @@
   "license": "MIT",
   "main": "lib/index.js",
   "name": "eslint-config-imperium",
-  "overrides": {
-    "eslint-plugin-no-barrel-files": {
-      "minimatch": "^11.0.10"
-    }
-  },
   "peerDependencies": {
     "eslint": "^10.4.0"
   },
