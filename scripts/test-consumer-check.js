@@ -156,6 +156,34 @@ await Promise.all([
     "{ await page.getByRole('button').click(); });",
     'playwright/no-focused-test',
     1
+  ],
+  [
+    entry.vueA11y,
+    'a11y.vue',
+    '<template><img src="/x"></template>\n<script setup lang="ts">\nconst value: number = 1;\n</script>',
+    'vuejs-accessibility/alt-text',
+    1
+  ],
+  [
+    entry.vueA11y,
+    'a11y.vue',
+    '<template><img src="/x" alt="example"></template>',
+    'vuejs-accessibility/alt-text',
+    0
+  ],
+  [
+    entry.zod,
+    'schema.ts',
+    "import { z } from 'zod';\n\nexport const schema = z.number().int();",
+    'zod/no-number-schema-with-int',
+    1
+  ],
+  [
+    entry.zod,
+    'schema.ts',
+    "import { z } from 'zod';\n\nexport const schema = z.int();",
+    'zod/no-number-schema-with-int',
+    0
   ]
 ].map(async ([
   config,
