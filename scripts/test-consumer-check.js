@@ -105,7 +105,7 @@ await Promise.all([
     "import { createRoute } from '@tanstack/react-router';\n\ncreateRoute({ loader: () => " +
     'null, beforeLoad: () => null });',
     '@tanstack/router/create-route-property-order',
-    0
+    1
   ],
   [
     entry.tanstackRouter,
