@@ -28,7 +28,7 @@
     "eslint-plugin-jsdoc": "^65.7.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-n": "^18.6.0",
-    "eslint-plugin-no-barrel-files": "^2.3.0",
+    "eslint-plugin-no-barrel-files": "^3.0.0",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-playwright": "^2.12.2",
     "eslint-plugin-prettier": "^5.5.7",
