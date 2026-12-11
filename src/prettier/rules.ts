@@ -69,16 +69,10 @@ const deprecatedStylisticRules = new Set([
   '@stylistic/object-property-newline' // Replaced by list-style
 ]);
 
-// Filter out stylistic rules with js/ts/JSX prefixes since we use unprefixed versions
-// eslint-config-prettier may include prefixed versions to turn them off, but we don't need them
-const isStylisticPrefixedRule = (key: string): boolean => {
-  if (!key.startsWith('@stylistic/')) {
-    return false;
-  }
-  const ruleName = key.replace('@stylistic/', '');
-
-  return ruleName.startsWith('js/') || ruleName.startsWith('ts/') || ruleName.startsWith('jsx/');
-};
+// Filter out prefixed stylistic rule variants since we use unprefixed versions
+// eslint-config-prettier may include js/ts/jsx/plus prefixed versions to turn them off, but we don't need them
+const isStylisticPrefixedRule = (key: string): boolean => key.startsWith('@stylistic/') &&
+  key.replace('@stylistic/', '').includes('/');
 
 const isDeprecatedRule = (key: string): boolean => {
   const isTypeScriptDeprecated = deprecatedTypeScriptRules.has(key);
@@ -92,13 +86,7 @@ const isDeprecatedRule = (key: string): boolean => {
 const prettierConfigEntries = Object.entries(prettierConfig.rules);
 const filteredPrettierConfigRules = Object.fromEntries(prettierConfigEntries.filter(([key]) => !isDeprecatedRule(key)));
 
-// Explicitly disable stylistic rules that eslint-config-prettier doesn't cover yet
-const uncoveredStylisticRules = {
-  '@stylistic/list-style': 'off'
-} satisfies Linter.Config['rules'];
-
 export default {
   ...filteredPrettierConfigRules,
-  ...prettierRules,
-  ...uncoveredStylisticRules
+  ...prettierRules
 } satisfies Linter.Config['rules'];
