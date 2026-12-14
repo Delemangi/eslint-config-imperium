@@ -62,7 +62,9 @@ const zodRules = {
   'zod/require-brand-type-parameter': ['error'],
   'zod/require-error-message': ['error'],
   // Needs a project-specific selector.
-  'zod/schema-error-property-style': ['off']
+  'zod/schema-error-property-style': ['off'],
+  // Style preference; chained `.or()`/`.and()` and `z.union()`/`z.intersection()` are equivalent.
+  'zod/union-intersection-style': ['off']
 } satisfies Linter.Config['rules'];
 
 export default zodRules;
