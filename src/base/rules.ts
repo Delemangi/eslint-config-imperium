@@ -421,7 +421,7 @@ const unicornRules = {
   'unicorn/no-loop-iterable-mutation': ['error'],
   'unicorn/no-loss-of-precision': ['off'], // CSS/JSON/TOML are outside scope; core ESLint handles JavaScript
   'unicorn/no-magic-array-flat-depth': ['error'],
-  'unicorn/no-magic-escape-sequences': ['error'],
+  'unicorn/no-magic-escape-sequences': ['off'],
   'unicorn/no-manually-wrapped-comments': ['off'],
   'unicorn/no-mismatched-map-key': ['error'],
   'unicorn/no-misrefactored-assignment': ['error'],
