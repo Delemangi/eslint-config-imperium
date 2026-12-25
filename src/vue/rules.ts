@@ -135,6 +135,7 @@ const vueRules = {
   'vue/no-deprecated-v-on-native-modifier': ['error'],
   'vue/no-deprecated-v-on-number-modifiers': ['error'],
   'vue/no-deprecated-vue-config-keycodes': ['error'],
+  'vue/no-dollar-el': ['error'],
   'vue/no-dupe-keys': ['error'],
   'vue/no-dupe-v-else-if': ['error'],
   'vue/no-duplicate-attr-inheritance': ['error'],
