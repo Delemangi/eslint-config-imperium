@@ -5,6 +5,7 @@ const tanstackQueryRules = {
   '@tanstack/query/infinite-query-property-order': ['error'],
   '@tanstack/query/mutation-property-order': ['error'],
   '@tanstack/query/no-rest-destructuring': ['error'],
+  '@tanstack/query/no-unfiltered-cache-subscribe': ['error'],
   '@tanstack/query/no-unstable-deps': ['error'],
   '@tanstack/query/no-void-query-fn': ['error'],
   '@tanstack/query/prefer-query-options': ['error'],
