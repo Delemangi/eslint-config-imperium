@@ -114,6 +114,8 @@ const typescriptEslintRules = {
   '@typescript-eslint/no-invalid-void-type': ['error'],
   '@typescript-eslint/no-magic-numbers': ['off'],
   '@typescript-eslint/no-meaningless-void-operator': ['error'],
+  // Opt-in upstream; a wider return type can be deliberate for forward compatibility.
+  '@typescript-eslint/no-misleading-return-type': ['off'],
   '@typescript-eslint/no-misused-new': ['error'],
   '@typescript-eslint/no-misused-promises': [
     'error',
@@ -168,6 +170,7 @@ const typescriptEslintRules = {
   '@typescript-eslint/no-unnecessary-parameter-property-assignment': ['error'],
   '@typescript-eslint/no-unnecessary-qualifier': ['error'],
   '@typescript-eslint/no-unnecessary-template-expression': ['error'],
+  '@typescript-eslint/no-unnecessary-type-annotations': ['error'],
   '@typescript-eslint/no-unnecessary-type-arguments': ['error'],
   '@typescript-eslint/no-unnecessary-type-assertion': ['error'],
   '@typescript-eslint/no-unnecessary-type-constraint': ['error'],
@@ -182,6 +185,7 @@ const typescriptEslintRules = {
   '@typescript-eslint/no-unsafe-enum-comparison': ['error'],
   '@typescript-eslint/no-unsafe-function-type': ['error'],
   '@typescript-eslint/no-unsafe-member-access': ['error'],
+  '@typescript-eslint/no-unsafe-never': ['error'],
   '@typescript-eslint/no-unsafe-operand': ['error'],
   '@typescript-eslint/no-unsafe-return': ['error'],
   '@typescript-eslint/no-unsafe-type-assertion': ['off'],
@@ -224,6 +228,7 @@ const typescriptEslintRules = {
   ],
   '@typescript-eslint/parameter-properties': ['off'],
   '@typescript-eslint/prefer-as-const': ['error'],
+  '@typescript-eslint/prefer-at': ['off'], // Handled by unicorn/prefer-at
   '@typescript-eslint/prefer-destructuring': ['off'],
   '@typescript-eslint/prefer-enum-initializers': ['error'],
   '@typescript-eslint/prefer-find': ['error'],
@@ -245,6 +250,9 @@ const typescriptEslintRules = {
   '@typescript-eslint/related-getter-setter-pairs': ['error'],
   '@typescript-eslint/require-array-sort-compare': ['error'],
   '@typescript-eslint/require-await': ['error'],
+  // Early-stage upstream rule; requirements depend on the project's API surface.
+  '@typescript-eslint/require-types-exports': ['off'],
+  '@typescript-eslint/restrict-comparison-operands': ['error'],
   '@typescript-eslint/restrict-plus-operands': [
     'error',
     {
